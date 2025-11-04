@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* Pengaturan dasar dan font */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  /* Menggunakan warna solid jika gradient tidak didukung */
+  background-color: #000000;
+  /* Gradient hijau seperti di desain Anda */
+  background-image: linear-gradient(to bottom right, #00c889, #027d7d);
+  line-height: 1.6;
+}
+
+/* Wadah luar untuk menengahkan form */
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Kotak form putih utama */
+.form-container {
+  background-color: #ffffff;
+  padding: 2.5rem; /* Memberi jarak di dalam kotak */
+  border-radius: 15px; /* Membuat sudut melengkung */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Bayangan halus */
+  width: 100%;
+  max-width: 450px; /* Lebar maksimum form */
+}
+
+/* Judul "FORMULIR PENDAFTARAN" */
+.form-container h1 {
+  text-align: center;
+  text-transform: uppercase; /* Membuat jadi huruf kapital */
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #004d40; /* Warna hijau tua */
+  margin-bottom: 2rem; /* Jarak bawah dari judul */
+}
+
+/* Grup untuk setiap label + input */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* Penataan untuk LABEL (NAMA, EMAIL, dsb.) */
+.form-group label {
+  display: block; /* Membuat label berada di atas input */
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #333;
+  /* text-transform: uppercase; */
+  margin-bottom: 0.5rem; /* Jarak dari label ke input */
+}
+
+/* Penataan untuk semua INPUT, TEXTAREA, dan SELECT */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+  width: 100%;
+  height: 50px; /* Membuat input lebih tinggi */
+  padding: 0 1rem; /* Jarak tulisan di dalam input */
+  font-size: 1rem;
+  color: #333;
+  background-color: #f0f0f0; /* Warna abu-abu muda */
+  border: none; /* Menghilangkan border */
+  border-radius: 8px; /* Sudut melengkung untuk input */
+}
+
+/* Menghilangkan tampilan default browser untuk select */
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* Menambahkan placeholder jika tidak ada yang dipilih */
+  color: #555;
+}
+
+/* Penataan khusus untuk grup Radio Button */
+.radio-group {
+  display: flex;
+  gap: 1.5rem; /* Jarak antar radio button */
+  margin-top: 0.5rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Jarak antara tombol radio dan teks */
+  font-weight: 500; /* Dibuat tidak tebal */
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Membuat radio button kustom (lingkaran abu-abu) */
+.radio-group input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%; /* Membuatnya bulat */
+  background-color: #e0e0e0; /* Warna abu-abu */
+  border: none;
+  cursor: pointer;
+  /* Transisi saat dipilih */
+  transition: background-color 0.2s ease;
+}
+
+/* Mengganti warna saat radio button dipilih */
+.radio-group input[type="radio"]:checked {
+  background-color: #00796b; /* Warna hijau saat dipilih */
+}
+
+/* Tombol "KIRIM" */
+.submit-btn {
+  display: block; /* Agar bisa di-center dengan margin */
+  width: auto;
+  min-width: 150px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #00796b; /* Warna hijau tombol */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin: 1.5rem auto 0 auto; /* Menengahkan tombol */
+  transition: background-color 0.2s ease;
+}
+
+/* Efek saat tombol di-hover */
+.submit-btn:hover {
+  background-color: #004d40;
+}

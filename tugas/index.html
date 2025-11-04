@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title">Form Registrasi</h1>
+    <p class="lead">Silakan isi semua data di bawah ini dengan benar.</p>
+
+    <form id="regForm" action="process.php" method="POST"  novalidate>
+      <!-- Nama -->
+      <div class="form-group">
+        <label for="name">Nama *</label>
+        <input id="name" name="name" type="text" required minlength="2" />
+        <small class="error" id="nameError"></small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required />
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="password" required minlength="6" />
+        <small class="error" id="passwordError"></small>
+      </div>
+
+      <!-- Konfirmasi Password -->
+      <div class="form-group">
+        <label for="confirm">Konfirmasi Password *</label>
+        <input id="confirm" name="confirm" type="password" required />
+        <small class="error" id="confirmError"></small>
+      </div>
+
+      <!-- Tanggal Lahir -->
+      <div class="form-group">
+        <label for="dob">Tanggal Lahir *</label>
+        <input id="dob" name="dob" type="date" required />
+        <small class="error" id="dobError"></small>
+      </div>
+
+      <!-- Nomor Telepon -->
+      <div class="form-group">
+        <label for="phone">Nomor Telepon *</label>
+        <input id="phone" name="phone" type="tel" required placeholder="08xxxxxxxxxx atau +628xxxxxxxxxx" />
+        <small class="error" id="phoneError"></small>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit">Daftar</button>
+      <p id="formStatus" class="status"></p>
+    </form>
+  </main>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("regForm");
+  const status = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.textContent = "";
+
+    try {
+      const response = await fetch("process.php", {
+        method: "POST",
+        body: new FormData(form)
+      });
+
+      const data = await response.json();
+
+      if (data.status === "error") {
+        status.style.color = "#d9534f";
+        status.textContent = data.message;
+
+        // tampilkan pesan error di bawah masing-masing input
+        for (const key in data.errors) {
+          document.getElementById(key).textContent = data.errors[key];
+        }
+      } else {
+        status.style.color = "green";
+        status.textContent = data.message;
+        form.reset();
+
+        // bersihkan pesan error
+        document.querySelectorAll(".error").forEach(e => e.textContent = "");
+      }
+    } catch (err) {
+      status.style.color = "#d9534f";
+      status.textContent = "Terjadi kesalahan koneksi: " + err.message;
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Pendaftaran</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <div class="form-container">
+        <h1>Formulir Pendaftaran</h1>
+
+        <!-- Tempat munculnya pesan dari proses.php -->
+        <div id="message"></div>
+
+        <form action="proses_pendaftaran.php" method="POST" novalidate>
+          <div class="form-group">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama_lengkap" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Kata Sandi</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <div class="radio-group">
+              <label for="laki-laki">
+                <input type="radio" id="laki-laki" name="jenis_kelamin" value="lk" required />
+                Laki-laki
+              </label>
+              <label for="perempuan">
+                <input type="radio" id="perempuan" name="jenis_kelamin" value="pr" />
+                Perempuan
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prodi">Program Studi</label>
+            <select id="prodi" name="program_studi" required>
+              <option value="" selected disabled>-</option>
+              <option value="TIF">Teknik Informatika</option>
+              <option value="TKK">Teknik Komputer</option>
+              <option value="MIF">Manajemen Informatika</option>
+              <option value="TRK">Teknologi Rekayasa Komputer</option>
+            </select>
+          </div>
+
+          <button type="submit" class="submit-btn">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Script untuk menampilkan pesan sukses/error -->
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const msgDiv = document.getElementById("message");
+
+      if (params.has("success")) {
+        msgDiv.innerHTML = `<p style="color:green;text-align:center;">${decodeURIComponent(
+          params.get("success")
+        )}</p>`;
+      } else if (params.has("error")) {
+        msgDiv.innerHTML = `<p style="color:red;text-align:center;">${decodeURIComponent(
+          params.get("error")
+        )}</p>`;
+      }
+    </script>
+  </body>
+</html>

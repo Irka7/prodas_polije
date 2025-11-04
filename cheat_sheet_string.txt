@@ -1,0 +1,60 @@
+CHEAT SHEET FUNGSI STRING PHP
+================================
+
+FUNGSI DASAR:
+-------------
+strlen($string)          - Panjang string
+strtoupper($string)      - Huruf besar
+strtolower($string)      - Huruf kecil
+ucfirst($string)         - Huruf pertama kapital
+ucwords($string)         - Setiap kata huruf pertama kapital
+
+PEMOTONGAN:
+-----------
+substr($string, start, length) - Memotong string
+strstr($string, search)        - Mengembalikan dari kemunculan pertama
+
+PENCARIAN:
+----------
+strpos($string, search)  - Posisi pertama (case-sensitive)
+stripos($string, search) - Posisi pertama (case-insensitive)
+strrpos($string, search) - Posisi terakhir (case-sensitive)
+str_replace(find, replace, string) - Ganti teks
+
+PEMBAGIAN & PENGGABUNGAN:
+-------------------------
+explode(delimiter, string) - String ke Array
+implode(glue, array)       - Array ke String
+
+PEMBERSIHAN:
+------------
+trim($string)            - Hapus spasi kiri-kanan
+ltrim($string)           - Hapus spasi kiri
+rtrim($string)           - Hapus spasi kanan
+
+LAIN-LAIN:
+----------
+str_repeat($string, count) - Ulang string
+strrev($string)           - Balik string
+str_word_count($string)   - Hitung jumlah kata
+
+CONTOH CEPAT:
+-------------
+// Panjang string
+echo strlen("Hello"); // 5
+
+// Upper/Lower case
+echo strtoupper("hello"); // HELLO
+
+// Potong string
+echo substr("Indonesia", 0, 4); // Indo
+
+// Cari dan ganti
+echo str_replace("a", "o", "balam"); // bolom
+
+// Cari posisi
+echo strpos("Hello World", "World"); // 6
+
+// Explode dan Implode
+$array = explode(",", "a,b,c");
+echo implode("-", $array); // a-b-c
